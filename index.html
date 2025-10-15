@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Delicious Bites - Food Delivery</title>
+<style>
+  * { box-sizing: border-box; margin:0; padding:0; font-family:'Poppins', sans-serif; }
+  body { background:#fff8f2; color:#333; }
+  header { background:#ff7043; color:white; padding:20px 40px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:1000; }
+  header h1 { font-size:28px; font-weight:700; }
+  nav a { color:white; text-decoration:none; margin-left:20px; font-weight:500; }
+  nav a:hover { text-decoration:underline; }
+  .hero { background:#ffe0b2; text-align:center; padding:80px 20px; }
+  .hero h2 { font-size:36px; margin-bottom:10px; }
+  .hero p { font-size:18px; margin-bottom:20px; }
+  .hero button { background:#ff7043; color:white; border:none; padding:12px 24px; font-size:16px; border-radius:6px; cursor:pointer; }
+  .hero button:hover { background:#e64a19; }
+  .menu { padding:50px 40px; text-align:center; }
+  .menu h2 { font-size:30px; margin-bottom:40px; color:#ff7043; }
+  .menu-items { display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:25px; }
+  .menu-item { background:white; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); overflow:hidden; transition:transform 0.3s; }
+  .menu-item:hover { transform:translateY(-6px); }
+  .menu-item img { width:100%; height:180px; object-fit:cover; }
+  .menu-item-content { padding:15px; text-align:left; }
+  .menu-item-content h3 { font-size:20px; margin-bottom:8px; color:#333; }
+  .menu-item-content p { font-size:14px; color:#777; margin-bottom:12px; }
+  .price-order { display:flex; justify-content:space-between; align-items:center; }
+  .price { font-size:16px; font-weight:600; color:#ff7043; }
+  .order-btn { background:#ff7043; color:white; border:none; padding:8px 16px; border-radius:5px; cursor:pointer; font-size:14px; }
+  .order-btn:hover { background:#e64a19; }
+  footer { background:#333; color:white; text-align:center; padding:20px; margin-top:40px; }
+  /* Cart Popup */
+  .cart-popup { position:fixed; top:20px; right:20px; width:300px; max-height:400px; overflow-y:auto; background:white; box-shadow:0 4px 20px rgba(0,0,0,0.2); border-radius:10px; padding:15px; display:none; z-index:2000; }
+  .cart-popup h3 { text-align:center; margin-bottom:10px; }
+  .cart-item { display:flex; justify-content:space-between; margin-bottom:8px; align-items:center; }
+  .cart-item span { font-weight:500; }
+  .remove-btn { background:#e64a19; color:white; border:none; border-radius:5px; padding:2px 6px; cursor:pointer; font-size:12px; margin-left:5px; }
+  .close-cart { background:#ff7043; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer; display:block; margin:10px auto 0 auto; }
+  .cart-btn { position:fixed; top:20px; left:20px; background:#ff7043; color:white; border:none; padding:10px 15px; border-radius:50px; cursor:pointer; font-weight:600; z-index:2000; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🍴 Delicious Bites</h1>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#menu">Menu</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<button class="cart-btn" onclick="toggleCart()">🛒 Cart (<span id="cart-count">0</span>)</button>
+
+<section class="hero" id="home">
+  <h2>Fresh, Fast & Tasty!</h2>
+  <p>Order your favorite dishes and get them delivered hot and fresh.</p>
+  <button onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Menu</button>
+</section>
+
+<section class="menu" id="menu">
+  <h2>Our Menu</h2>
+  <div class="menu-items">
+    <div class="menu-item"><img src="images/pizza.jpg" alt="Pizza"><div class="menu-item-content"><h3>Margherita Pizza</h3><p>Fresh mozzarella, tomato sauce, and basil on crispy crust</p><div class="price-order"><span class="price">12.99</span><button class="order-btn" onclick="addToCart('Margherita Pizza',12.99)">Order</button></div></div></div>
+    <div class="menu-item"><img src="images/burger.jpg" alt="Burger"><div class="menu-item-content"><h3>Gourmet Burger</h3><p>Juicy beef patty, cheese, lettuce, and special sauce</p><div class="price-order"><span class="price">14.99</span><button class="order-btn" onclick="addToCart('Gourmet Burger',14.99)">Order</button></div></div></div>
+    <div class="menu-item"><img src="images/salad.jpg" alt="Salad"><div class="menu-item-content"><h3>Caesar Salad</h3><p>Crisp lettuce, parmesan, and homemade Caesar dressing</p><div class="price-order"><span class="price">8.99</span><button class="order-btn" onclick="addToCart('Caesar Salad',8.99)">Order</button></div></div></div>
+    <div class="menu-item"><img src="images/pasta.jpg" alt="Pasta"><div class="menu-item-content"><h3>Pasta Carbonara</h3><p>Classic Italian pasta with creamy sauce and bacon bits</p><div class="price-order"><span class="price">11.99</span><button class="order-btn" onclick="addToCart('Pasta Carbonara',11.99)">Order</button></div></div></div>
+    <div class="menu-item"><img src="images/ramen.jpg" alt="Ramen"><div class="menu-item-content"><h3>Ramen Bowl</h3><p>Flavorful broth, noodles, egg, and tender pork slices</p><div class="price-order"><span class="price">9.99</span><button class="order-btn" onclick="addToCart('Ramen Bowl',9.99)">Order</button></div></div></div>
+    <div class="menu-item"><img src="images/cake.jpg" alt="Cake"><div class="menu-item-content"><h3>Chocolate Cake</h3><p>Rich, moist chocolate cake topped with dark frosting</p><div class="price-order"><span class="price">6.49</span><button class="order-btn" onclick="addToCart('Chocolate Cake',6.49)">Order</button></div></div></div>
+  </div>
+</section>
+
+<div class="cart-popup" id="cart">
+  <h3>Your Cart</h3>
+  <div id="cart-items"></div>
+  <div style="text-align:center; margin-top:10px;">Total: $<span id="cart-total">0.00</span></div>
+  <button class="close-cart" onclick="toggleCart()">Close</button>
+</div>
+
+<footer id="contact">
+  <p>📞 Contact us at +91 98765 43210 | 🍴 Delicious Bites © 2025</p>
+</footer>
+
+<script>
+  let cart = [];
+
+  function addToCart(item, price){
+    const existing = cart.find(i=>i.name===item);
+    if(existing) existing.qty++;
+    else cart.push({name:item, price:price, qty:1});
+    updateCart();
+    toggleCart(true);
+  }
+
+  function removeFromCart(item){
+    cart = cart.filter(i=>i.name!==item);
+    updateCart();
+  }
+
+  function updateCart(){
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    const cartCount = document.getElementById('cart-count');
+    cartItems.innerHTML = '';
+    let total = 0, count = 0;
+    cart.forEach(i=>{
+      total += i.price*i.qty;
+      count += i.qty;
+      const div = document.createElement('div');
+      div.className='cart-item';
+      div.innerHTML=`<span>${i.name} x${i.qty}</span><span>$${(i.price*i.qty).toFixed(2)} <button class="remove-btn" onclick="removeFromCart('${i.name}')">Remove</button></span>`;
+      cartItems.appendChild(div);
+    });
+    cartTotal.innerText = total.toFixed(2);
+    cartCount.innerText = count;
+  }
+
+  function toggleCart(forceOpen=false){
+    const popup=document.getElementById('cart');
+    if(forceOpen) popup.style.display='block';
+    else popup.style.display = popup.style.display==='block'?'none':'block';
+  }
+</script>
+
+</body>
+</html>
+
